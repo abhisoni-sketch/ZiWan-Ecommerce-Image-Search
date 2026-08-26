@@ -1,1 +1,1 @@
-"""ZiWan Visual Search and Stylist Agent Package."""\n
+"""ZiWan Visual Search and Stylist Agent Package."""
