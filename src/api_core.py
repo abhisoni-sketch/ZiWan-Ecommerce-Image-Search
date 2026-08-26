@@ -42,7 +42,7 @@ LOCATION = "us-central1"
 BUCKET_NAME = os.environ.get("BUCKET_NAME", "ecommerce-image-search-catalog")
 SPANNER_INSTANCE_ID = os.environ.get("SPANNER_INSTANCE_ID", "ecommerce-spanner-instance")
 SPANNER_DATABASE_ID = os.environ.get("SPANNER_DATABASE_ID", "catalog-db")
-VERTEX_INDEX_ID = "2411895303759200256"
+VERTEX_INDEX_ID = os.environ.get("VERTEX_INDEX_ID", "your-vertex-index-id")
 VERTEX_INDEX_ENDPOINT_ID = os.environ.get("VERTEX_INDEX_ENDPOINT_ID", "projects/YOUR_PROJECT_NUMBER/locations/us-central1/indexEndpoints/YOUR_ENDPOINT_ID")
 
 import os

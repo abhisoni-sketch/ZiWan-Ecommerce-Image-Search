@@ -3,3 +3,8 @@ Copyright 2026 The Authors.
 
 This product includes software developed as a Google Cloud Platform Reference Architecture
 utilizing Google Cloud Vertex AI, Gemini 2.5 Omni, Cloud Vision, Cloud Spanner, and AlloyDB.
+
+DISCLAIMER:
+This codebase is intended solely as an architectural reference and Proof-of-Concept (PoC).
+Users and organizations are responsible for conducting independent testing, security auditing,
+and capacity validation before deploying this code to any mission-critical production environment.

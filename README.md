@@ -12,7 +12,16 @@
 
 ---
 
-## 🌟 Executive Overview
+
+> [!IMPORTANT]
+> ### ⚠️ Proof-of-Concept (PoC) & Reference Architecture Disclaimer
+> This repository is published as an open-source technical reference architecture and educational Proof-of-Concept (PoC) demonstrating multi-modal vector search, Matryoshka embeddings, and multi-agent systems on Google Cloud Vertex AI.
+> 
+> **Important Considerations Before Production Deployment:**
+> * **Independent Testing & Validation:** This solution is provided "AS IS" without warranty of any kind. It must be thoroughly tested, stress-tested, and security-validated against your organization’s workload profiles, latency targets, and compliance requirements.
+> * **Security & IAM Hardening:** Ensure all production deployments utilize Google Cloud Secret Manager, private VPC Service Controls, least-privilege IAM roles, and strict CORS/WAF policies.
+> * **FinOps & Quota Sizing:** Verify your Google Cloud project quotas (Vertex AI API limits, Cloud Spanner processing units, Cloud Run concurrency) and cost sizing before running large-scale batch ingestions.
+\n## 🌟 Executive Overview
 
 **ZiWan Visual Search & Stylist Platform** is a production-grade, enterprise-scale visual AI reference architecture designed for global e-commerce and fashion retail marketplaces. The platform provides a dual-engine capability:
 
