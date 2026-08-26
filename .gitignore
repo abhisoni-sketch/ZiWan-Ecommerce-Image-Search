@@ -1,0 +1,14 @@
+.env
+*.env
+config.env
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+.idea/
+.vscode/
+alloydb-auth-proxy
+*.log
+scratch/
+backups/

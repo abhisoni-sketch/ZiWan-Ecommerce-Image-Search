@@ -1,0 +1,80 @@
+[
+  {
+    "sku": "SKU_FSH_1001",
+    "title": "Vintage Washed Denim Trucker Jacket",
+    "brand": "Roadster",
+    "category": "Jackets",
+    "gender": "Men",
+    "price": 49.99,
+    "color": "Indigo Blue",
+    "pattern": "Solid Washed",
+    "material": "100% Cotton Denim",
+    "image_url": "https://images.unsplash.com/photo-1576995853123-5a10305d93c0?w=800&auto=format&fit=crop&q=80",
+    "in_stock": true
+  },
+  {
+    "sku": "SKU_FSH_1002",
+    "title": "Bohemian Floral High-Waist Maxi Skirt",
+    "brand": "Mango",
+    "category": "Skirts",
+    "gender": "Women",
+    "price": 39.99,
+    "color": "Floral Multicolor",
+    "pattern": "Floral Print",
+    "material": "Rayon Crepe",
+    "image_url": "https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?w=800&auto=format&fit=crop&q=80",
+    "in_stock": true
+  },
+  {
+    "sku": "SKU_FSH_1003",
+    "title": "Minimalist Leather Biker Jacket",
+    "brand": "Zara",
+    "category": "Jackets",
+    "gender": "Women",
+    "price": 89.99,
+    "color": "Jet Black",
+    "pattern": "Solid",
+    "material": "Genuine Lambskin Leather",
+    "image_url": "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=800&auto=format&fit=crop&q=80",
+    "in_stock": true
+  },
+  {
+    "sku": "SKU_FSH_1004",
+    "title": "Urban Low-Top Classic Leather Sneakers",
+    "brand": "Nike",
+    "category": "Footwear",
+    "gender": "Unisex",
+    "price": 75.0,
+    "color": "Triple White",
+    "pattern": "Solid",
+    "material": "Full Grain Leather",
+    "image_url": "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=800&auto=format&fit=crop&q=80",
+    "in_stock": true
+  },
+  {
+    "sku": "SKU_FSH_1005",
+    "title": "Tailored Slim-Fit Chino Trousers",
+    "brand": "H&M",
+    "category": "Trousers",
+    "gender": "Men",
+    "price": 34.99,
+    "color": "Khaki Beige",
+    "pattern": "Solid Plain",
+    "material": "Stretch Cotton Twill",
+    "image_url": "https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?w=800&auto=format&fit=crop&q=80",
+    "in_stock": true
+  },
+  {
+    "sku": "SKU_FSH_1006",
+    "title": "Emerald Green Pleated Midi Cocktail Dress",
+    "brand": "Forever New",
+    "category": "Dresses",
+    "gender": "Women",
+    "price": 69.99,
+    "color": "Emerald Green",
+    "pattern": "Pleated Solid",
+    "material": "Satin Georgette",
+    "image_url": "https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=800&auto=format&fit=crop&q=80",
+    "in_stock": true
+  }
+]
