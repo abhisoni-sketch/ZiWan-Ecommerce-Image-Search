@@ -30,6 +30,55 @@
 
 ---
 
+
+## 🏗️ System Architecture Topology (Decoupled Option 5)
+
+```mermaid
+flowchart TD
+    subgraph ClientApp["Client & Interaction Layer"]
+        App["Mobile PDP / Web Studio"]
+        Upload["User Image / Outfit Photo"]
+    end
+
+    subgraph Gateway["Cloud Run API Gateway (FastAPI)"]
+        Validation["Image Validation & Preprocessing"]
+        Localization["Apparel Object Localization (SigLIP / Vision API)"]
+        Crop["Interactive Bounding Box Cropping"]
+    end
+
+    subgraph AIModels["Google Vertex AI Foundation Models"]
+        MRL["Gemini Multimodal Embeddings (MRL 768-d)"]
+        StylistAgent["Personal Stylist Director Agent (Gemini 2.5 Pro)"]
+    end
+
+    subgraph VectorEngine["Vector Search Layer"]
+        ScaNN["Vertex AI Vector Search ScaNN Index Endpoint (<6ms)"]
+    end
+
+    subgraph DataTier["Metadata Hydration & Real-Time Cache"]
+        Spanner[("Cloud Spanner (Global Catalog Hydration - <4ms)")]
+        Redis[("Memorystore Redis (In-Memory Stock Cache - <1.5ms)")]
+    end
+
+    subgraph Response["Final Output"]
+        Results["Ranked, Filtered, In-Stock Visual Recommendations"]
+    end
+
+    App --> Upload
+    Upload --> Validation
+    Validation --> Localization
+    Localization --> Crop
+    Crop --> MRL
+    Crop -.->|Conversational Chat| StylistAgent
+
+    MRL -->|768-d Query Vector| ScaNN
+    ScaNN -->|Top-K SKU IDs + Scores| Spanner
+    Spanner -->|Enriched Product Metadata| Redis
+    Redis -->|Filter Out-of-Stock SKUs| Results
+    Results --> App
+    StylistAgent -.->|Outfit Recommendations| App
+```
+
 ## 🏗️ Comparative Architecture Matrix (5 Search Pipelines)
 
 | Pipeline Option | Object Detection & Cropping | Embedding Model & Dims | Vector Database / Engine | Metadata Hydration | Avg. Search Latency | Target Workload Profile |

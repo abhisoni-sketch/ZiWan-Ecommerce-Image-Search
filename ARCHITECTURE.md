@@ -6,38 +6,29 @@ This document details the system design, microservice topology, vector embedding
 
 ## 🏗️ High-Level System Topology (Option 5 - Enterprise Blueprint)
 
-```
-[ User Query Image ] (Mobile PDP / App)
-         │
-         ▼
-┌─────────────────────────────────────────────────────────────┐
-│               Cloud Run API Gateway (FastAPI)              │
-│  - Image Validation & Sanitization                          │
-│  - Bounding Box Localization (SigLIP / YOLO / Vision API)   │
-└──────────────────────────────┬──────────────────────────────┘
-                               │
-            ┌──────────────────┴──────────────────┐
-            ▼                                     ▼
-┌───────────────────────────────┐   ┌───────────────────────────────┐
-│ Gemini Multimodal Embeddings  │   │  Conversational Stylist Agent │
-│ - Matryoshka Reduction (768d) │   │  - ADK 2.0 Reasoning Graph    │
-└───────────────┬───────────────┘   └───────────────┬───────────────┘
-                │                                   │
-                ▼                                   ▼
-┌───────────────────────────────┐   ┌───────────────────────────────┐
-│ Vertex AI Vector Search ScaNN │   │  Gemini 2.5 Pro Vision Agent  │
-│ - Sub-ms ANN Vector Query     │   │  - Color & Style Matching     │
-└───────────────┬───────────────┘   └───────────────┬───────────────┘
-                │ (Top-K SKU IDs + Distance Floats)
-                ▼
-┌─────────────────────────────────────────────────────────────┐
-│               Metadata Hydration & Stock Filter             │
-│  1. Cloud Spanner: Product Catalog & Taxonomy Hydration     │
-│  2. Memorystore Redis: Real-Time Stock Availability Cache   │
-└──────────────────────────────┬──────────────────────────────┘
-                               │
-                               ▼
-[ Ranked, Filtered, In-Stock Visual Recommendations ]
+```mermaid
+flowchart TD
+    User["User Query Image (Mobile PDP / App)"] --> Gateway["Cloud Run API Gateway (FastAPI)"]
+    
+    subgraph GatewayServices["API Gateway Services"]
+        Gateway --> Val["Image Validation & Normalization"]
+        Val --> Detect["Bounding Box Localization (SigLIP / YOLO / Vision API)"]
+        Detect --> Crop["Application-Side Cropping"]
+    end
+
+    Crop --> Embed["Gemini Multimodal Embeddings (MRL 768-d Sliced)"]
+    Crop -.-> Stylist["Personal Stylist Agent (Gemini 2.5 Pro - ADK 2.0)"]
+
+    subgraph SearchCore["Vertex AI Vector Search Engine"]
+        Embed --> ScaNN["ScaNN Vector Index Endpoint (<6ms ANN Query)"]
+    end
+
+    subgraph HydrationTier["Metadata Hydration & Stock Validation"]
+        ScaNN -->|Top-K SKU IDs + Distance Floats| Spanner[("Cloud Spanner (Global Metadata Hydration - <4ms)")]
+        Spanner --> Redis[("Memorystore Redis (Sub-ms Stock Availability Cache)")]
+    end
+
+    Redis --> FinalOut["Ranked, Filtered, In-Stock Visual Recommendations (<40ms End-to-End)"]
 ```
 
 ---
@@ -46,7 +37,7 @@ This document details the system design, microservice topology, vector embedding
 
 High-dimensional embeddings (e.g. 3072 dimensions) provide extreme fidelity but increase vector storage and memory overhead. **Matryoshka Embeddings** allow slicing the first $D$ dimensions ($D = 768$) while preserving $>98.5\%$ of the retrieval accuracy:
 
-$$	ext{Embedding}_{	ext{MRL}} = rac{\mathbf{v}_{1:768}}{\|\mathbf{v}_{1:768}\|_2}$$
+$$\text{Embedding}_{\text{MRL}} = \frac{\mathbf{v}_{1:768}}{\|\mathbf{v}_{1:768}\|_2}$$
 
 * **RAM Reduction:** Reduces vector RAM usage from 12.28 KB per vector to 3.07 KB per vector (75% savings).
 * **Throughput Multiplier:** Increases ScaNN index traversal speed by **3.8x**.
